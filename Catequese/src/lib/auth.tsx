@@ -27,9 +27,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       
       const lastActivity = localStorage.getItem('last_activity');
       const now = Date.now();
-      const oneMinuteInMs = 60 * 1000; // 1 minuto para teste
-      
-      if (lastActivity && now - parseInt(lastActivity) > oneMinuteInMs) {
+      const cincoDiasEmMs = 5 * 24 * 60 * 60 * 1000;
+
+      if (lastActivity && now - parseInt(lastActivity) > cincoDiasEmMs) {
         console.warn('Inatividade superior a 5 dias. Terminando sessão.');
         await supabase.auth.signOut();
         setSession(null);

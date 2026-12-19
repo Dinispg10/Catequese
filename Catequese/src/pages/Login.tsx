@@ -38,7 +38,7 @@ export default function Login() {
 
   // O código certo já inicia sessão; só se entra na app depois de mudar a password.
   useEffect(() => {
-    if (session && mode === 'login') navigate('/alunos');
+    if (session && mode === 'login') navigate('/');
   }, [session, navigate, mode]);
 
   const {
@@ -71,7 +71,7 @@ export default function Login() {
       setError('Credenciais inválidas');
       return;
     }
-    navigate('/alunos');
+    navigate('/');
   };
 
   const enviarCodigo = async (email: string) => {
@@ -114,7 +114,7 @@ export default function Login() {
       setError('Não foi possível guardar a password nova: ' + passwordErro);
       return;
     }
-    navigate('/alunos');
+    navigate('/');
   };
 
   return (

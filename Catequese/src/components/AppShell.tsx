@@ -1,9 +1,6 @@
-import { useEffect } from 'react';
 import { NavLink, Outlet } from 'react-router-dom';
-import { useQueryClient } from '@tanstack/react-query';
 import { useAuth } from '../lib/auth';
-import { supabase } from '../lib/supabase';
-import { useAnoAtivo } from '../lib/anoAtivo';
+import { useAnoAtivo, useSincronizarAno } from '../lib/anoAtivo';
 import BotaoAtualizar from './BotaoAtualizar';
 
 const icons = {
@@ -48,6 +45,11 @@ const icons = {
       <path d="M11 2h2v5h5v2h-5v13h-2v-13h-5v-2h5z" />
     </svg>
   ),
+  whatsapp: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+    </svg>
+  ),
   anteriores: (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
       <polyline points="21 8 21 21 3 21 3 8" />
@@ -59,22 +61,8 @@ const icons = {
 
 export default function AppShell() {
   const { signOut } = useAuth();
-  const queryClient = useQueryClient();
   const { anoAtivo, error: erroAno } = useAnoAtivo();
-
-  // Quando outro computador começa um ano novo, este muda logo também.
-  useEffect(() => {
-    const channel = supabase
-      .channel('configuracao-changes')
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'configuracao' }, () => {
-        queryClient.invalidateQueries({ queryKey: ['configuracao'] });
-        queryClient.invalidateQueries({ queryKey: ['alunos'] });
-      })
-      .subscribe();
-    return () => {
-      supabase.removeChannel(channel);
-    };
-  }, [queryClient]);
+  useSincronizarAno();
 
   return (
     <div className="shell">
@@ -103,6 +91,10 @@ export default function AppShell() {
           <NavLink to="/anos-anteriores" className={({ isActive }) => (isActive ? 'active' : '')}>
             {icons.anteriores}
             Anos anteriores
+          </NavLink>
+          <NavLink to="/convites" className={({ isActive }) => (isActive ? 'active' : '')}>
+            {icons.whatsapp}
+            Convites WhatsApp
           </NavLink>
           <NavLink to="/definicoes" className={({ isActive }) => (isActive ? 'active' : '')}>
             {icons.definicoes}

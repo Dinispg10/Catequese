@@ -2215,3 +2215,450 @@ a {
     height: 22px !important;
   }
 }
+/* ========== CONVITES WHATSAPP ========== */
+.field textarea {
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--gray-200);
+  font-size: 13.5px;
+  font-family: var(--font);
+  line-height: 1.45;
+  resize: vertical;
+  background: var(--white);
+  color: var(--gray-800);
+}
+
+.field textarea:focus {
+  outline: none;
+  border-color: var(--brand-500);
+  box-shadow: 0 0 0 3px rgba(197, 160, 89, .12);
+}
+
+.convites-config {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.convites-lista {
+  list-style: none;
+}
+
+.convite {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+  border-top: 1px solid var(--gray-100);
+}
+
+.convite--enviado .convite-info {
+  opacity: 0.6;
+}
+
+.convite-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.convite-nome {
+  font-weight: 600;
+  color: var(--gray-900);
+}
+
+.convite-estado {
+  border: none;
+  cursor: pointer;
+  font-family: var(--font);
+}
+
+/* ========== TELEMÓVEL ========== */
+.m-shell {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--brand-50);
+}
+
+.m-topo {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
+  background: var(--white);
+  border-bottom: 1px solid var(--gray-200);
+}
+
+.m-marca {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--brand-900);
+}
+
+.m-marca-icone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--brand-500), var(--brand-600));
+  color: var(--white);
+}
+
+.m-ano {
+  padding: 1px 8px;
+  border-radius: 99px;
+  background: var(--brand-100);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--brand-800);
+}
+
+.m-icone-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--gray-600);
+}
+
+.m-icone-btn svg {
+  width: 21px;
+  height: 21px;
+}
+
+.m-conteudo {
+  padding: 14px 16px calc(88px + env(safe-area-inset-bottom));
+}
+
+/* Barra de navegação fixa em baixo, ao alcance do polegar. */
+.m-tabs {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--white);
+  border-top: 1px solid var(--gray-200);
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, .04);
+}
+
+.m-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 62px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--gray-400);
+}
+
+.m-tab svg {
+  width: 23px;
+  height: 23px;
+}
+
+.m-tab--ativa {
+  color: var(--brand-900);
+}
+
+.m-tab--ativa svg {
+  color: var(--brand-600);
+}
+
+.m-pagina {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.m-titulo {
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--gray-900);
+  letter-spacing: -0.01em;
+}
+
+/* Meses a deslizar para o lado. */
+.m-meses {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  margin: 0 -16px;
+  padding: 2px 16px;
+  scrollbar-width: none;
+}
+
+.m-meses::-webkit-scrollbar {
+  display: none;
+}
+
+.m-mes {
+  flex-shrink: 0;
+  min-width: 56px;
+  height: 40px;
+  padding: 0 12px;
+  border: 1.5px solid var(--gray-200);
+  border-radius: 99px;
+  background: var(--white);
+  font-family: var(--font);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--gray-600);
+}
+
+.m-mes--ativo {
+  border-color: var(--brand-500);
+  background: var(--brand-500);
+  color: var(--white);
+}
+
+.m-segmento {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--gray-100);
+}
+
+.m-segmento button {
+  height: 38px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  font-family: var(--font);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--gray-500);
+}
+
+.m-segmento button.ativo {
+  background: var(--white);
+  color: var(--gray-900);
+  box-shadow: var(--shadow-sm);
+}
+
+.m-resumo {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13.5px;
+  color: var(--gray-600);
+}
+
+.m-cor-presente {
+  color: #15803d;
+}
+
+.m-cor-falta {
+  color: #dc2626;
+}
+
+.button.m-botao-largo {
+  width: 100%;
+  height: 46px;
+  justify-content: center;
+  font-size: 14.5px;
+}
+
+.m-lista {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.m-aluno {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-lg);
+  background: var(--white);
+}
+
+.m-aluno--link {
+  width: 100%;
+  font-family: var(--font);
+  text-align: left;
+}
+
+.m-aluno-nome {
+  flex: 1;
+  min-width: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--gray-900);
+}
+
+.m-aluno-nome small {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--gray-500);
+}
+
+.m-seta {
+  font-size: 24px;
+  line-height: 1;
+  color: var(--gray-300);
+}
+
+/* Botões de presença grandes, fáceis de acertar com o dedo. */
+.m-pbotoes {
+  display: flex;
+  gap: 8px;
+}
+
+.m-pbtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  border: 2px solid var(--gray-200);
+  border-radius: 14px;
+  background: var(--white);
+  color: var(--gray-300);
+  transition: background var(--t), border-color var(--t), color var(--t);
+}
+
+.m-pbtn svg {
+  width: 24px;
+  height: 24px;
+}
+
+.m-pbtn--presente.ativo {
+  background: #dcfce7;
+  border-color: #86efac;
+  color: #15803d;
+}
+
+.m-pbtn--falta.ativo {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #dc2626;
+}
+
+.m-contagem {
+  font-size: 12.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--gray-500);
+}
+
+.m-voltar {
+  align-self: flex-start;
+  padding: 4px 0;
+  border: none;
+  background: none;
+  font-family: var(--font);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--brand-800);
+}
+
+.m-ficha-topo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.m-acoes {
+  display: flex;
+  gap: 10px;
+}
+
+.m-acoes .button {
+  flex: 1;
+}
+
+.m-ficha-secao {
+  padding: 12px 16px;
+}
+
+.m-ficha-secao .section-title {
+  padding-top: 0;
+}
+
+.m-ficha-linha {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 7px 0;
+  border-top: 1px solid var(--gray-100);
+  font-size: 14px;
+}
+
+.m-ficha-linha:first-of-type {
+  border-top: none;
+}
+
+.m-ficha-linha > span {
+  flex-shrink: 0;
+  color: var(--gray-500);
+}
+
+.m-ficha-linha > div {
+  text-align: right;
+  overflow-wrap: anywhere;
+  color: var(--gray-900);
+}
+
+.m-ficha-linha a {
+  color: var(--brand-800);
+  text-decoration: underline;
+}
+
+@media (max-width: 767px) {
+  /* 16px nos campos: com menos, o iPhone faz zoom ao tocar num campo. */
+  .field input,
+  .field select,
+  .field textarea,
+  .search-box input {
+    font-size: 16px;
+  }
+
+  .field input,
+  .field select {
+    height: 44px;
+  }
+
+  .login-card {
+    width: calc(100% - 32px);
+    padding: 32px 22px;
+  }
+
+  .chips--lg {
+    grid-template-columns: 1fr;
+  }
+
+  .page {
+    gap: 12px;
+  }
+
+  .page-header h1 {
+    font-size: 21px;
+  }
+
+  .convite {
+    padding: 12px 14px;
+  }
+}
